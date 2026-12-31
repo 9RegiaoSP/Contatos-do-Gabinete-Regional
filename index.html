@@ -9,7 +9,7 @@
 <title>Gabinete Regional 9ª Região</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Layout: capa clara com o brasão ao lado do lema; abaixo, busca, bloco regional (lideranças e assessores) e contatos por gestão, com abas 2026.2 / 2027.1. */
+/* Layout: site em páginas (Home, Ordem, Região, Lideranças, Assessores, Organizações) com barra preta fixa no topo e rodapé preto; a Home é a capa preenchendo a tela. */
 :root{
   --bg:#f3f6f3;
   --surface:#ffffff;
@@ -20,6 +20,10 @@
   --green:#1d7a45;
   --purple:#5a3fb0;
   --on-green:#ffffff;
+  --nav-bg:#08080a;
+  --nav-fg:#ffffff;
+  --nav-muted:#b9bcc8;
+  --nav-line:#2a2a33;
   --cover-bg1:#08080a;
   --cover-bg2:#16161b;
   --cover-glow:#2a2a33;
@@ -45,96 +49,117 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:1rem}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:5rem}
 body{
   background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;
-  padding-block:0 3rem;
+  min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;
 }
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav-bg);z-index:30}
 .in{
-  max-width:1080px;margin-inline:auto;
+  max-width:1080px;margin-inline:auto;width:100%;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
 }
 a{color:inherit}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.nav :focus-visible,.foot :focus-visible,.cover :focus-visible{outline-color:var(--cover-gold)}
 
-/* capa */
-.cover{
-  background:radial-gradient(circle at 78% 45%,var(--cover-glow) 0,transparent 55%),linear-gradient(160deg,var(--cover-bg1),var(--cover-bg2));color:var(--cover-fg);
-  margin-top:calc(-1 * env(safe-area-inset-top,0px));
-  padding-top:calc(env(safe-area-inset-top,0px) + 2.25rem);
-  padding-bottom:2.75rem;border-bottom:3px solid var(--cover-gold);
+/* barra de navegação */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav-bg);color:var(--nav-fg);border-bottom:1px solid var(--nav-line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-width:0}
+.brand img{width:40px;height:auto;flex:none}
+.brand span{font-family:var(--font-display);font-weight:700;line-height:1.1;font-size:1.02rem}
+.brand small{display:block;font-family:var(--font-body);font-weight:400;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--nav-muted)}
+.menu{display:flex;gap:.25rem}
+.menu a{
+  text-decoration:none;color:var(--nav-muted);font-size:.93rem;font-weight:500;padding:.5rem .8rem;border-radius:8px;
+  border-bottom:2px solid transparent;
 }
-.cover .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}
+.menu a:hover{color:var(--nav-fg)}
+.menu a[aria-current="page"]{color:var(--nav-fg);border-bottom-color:var(--cover-gold);border-radius:8px 8px 0 0}
+.menu-btn{
+  display:none;font:inherit;font-weight:600;font-size:.9rem;color:var(--nav-fg);background:transparent;cursor:pointer;
+  border:1px solid var(--nav-line);border-radius:8px;padding:.45rem .9rem;
+}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .menu{
+    display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:var(--nav-bg);border-bottom:1px solid var(--nav-line);
+    padding:.5rem max(16px,env(safe-area-inset-right,0px)) .75rem max(16px,env(safe-area-inset-left,0px));
+  }
+  .menu.open{display:flex}
+  .menu a{padding:.8rem .25rem;border-radius:0;border-bottom:1px solid var(--nav-line)}
+  .menu a[aria-current="page"]{border-radius:0;border-bottom-color:var(--cover-gold)}
+}
+
+/* páginas */
+main{flex:1;display:flex;flex-direction:column}
+.page{flex:1;display:flex;flex-direction:column;min-width:0}
+.page-body{padding-block:2.5rem 3.5rem}
+.ph h1{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 .75rem;text-wrap:balance}
+.ph .lead{color:var(--muted);max-width:62ch;margin:0}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--green);margin:0 0 .6rem}
+
+/* capa (Home) */
+.cover{
+  flex:1;display:flex;align-items:center;
+  background:radial-gradient(circle at 78% 45%,var(--cover-glow) 0,transparent 55%),linear-gradient(160deg,var(--cover-bg1),var(--cover-bg2));
+  color:var(--cover-fg);padding-block:2.5rem;
+}
+.cover .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:2rem;align-items:center}
 .cover-text{min-width:0}
-.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 1.25rem;color:var(--cover-muted)}
+.eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0 0 1.25rem;color:var(--cover-muted)}
 .cover h1{
-  font-family:var(--font-display);font-weight:700;letter-spacing:-.025em;text-wrap:balance;
-  font-size:clamp(2.7rem,8.5vw,5.2rem);line-height:.98;margin:0 0 1.25rem;color:var(--cover-fg);
+  font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;text-wrap:balance;
+  font-size:clamp(3rem,8vw,5.6rem);line-height:.96;margin:0 0 1.5rem;color:var(--cover-fg);
 }
 .cover h1 span{color:var(--cover-purple)}
 .gestao-tag{
-  display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:600;
-  font-size:1.05rem;color:var(--cover-fg);border:2px solid var(--cover-green);border-radius:999px;padding:.35rem 1.1rem;margin:0 0 1.25rem;
+  display:inline-flex;font-family:var(--font-display);font-weight:600;font-size:1.15rem;color:var(--cover-fg);
+  border:2px solid var(--cover-green);border-radius:999px;padding:.4rem 1.2rem;margin:0 0 1.5rem;
 }
-.cover .lead{color:var(--cover-muted);max-width:44ch;margin:0 0 1.75rem}
+.cover .lead{color:var(--cover-muted);max-width:44ch;margin:0 0 2rem;font-size:1.08rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
 .cta{
   display:inline-block;text-decoration:none;font-weight:600;color:var(--cover-on-green);background:var(--cover-green);
-  border-radius:10px;padding:.75rem 1.4rem;
+  border:2px solid var(--cover-green);border-radius:10px;padding:.8rem 1.5rem;
 }
-.cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent;color:var(--cover-fg);border-color:var(--nav-line)}
+.cta:hover{filter:brightness(1.1)}
 .cover-crest{justify-self:center;min-width:0;width:100%;display:flex;justify-content:center}
-.cover-crest img{width:min(100%,380px);height:auto;display:block;filter:drop-shadow(0 0 30px rgba(255,255,255,.16))}
-@media (max-width:760px){
-  .cover .in{grid-template-columns:minmax(0,1fr)}
+.cover-crest img{width:min(100%,420px);max-height:56svh;object-fit:contain;height:auto;display:block;filter:drop-shadow(0 0 34px rgba(255,255,255,.16))}
+@media (max-width:860px){
+  .cover .in{grid-template-columns:minmax(0,1fr);gap:1.5rem}
   .cover-crest{order:-1}
-  .cover-crest img{width:min(62%,230px)}
+  .cover-crest img{width:min(60%,240px)}
 }
 
-/* busca, abas e filtros */
-.top{padding-top:2.5rem}
-.top h2.t{font-family:var(--font-display);font-size:1.6rem;margin:0 0 1rem;letter-spacing:-.01em}
-.search{position:relative;max-width:520px}
-.search input{
-  width:100%;font:inherit;color:var(--fg);background:var(--surface);
-  border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem .8rem 2.7rem;
-}
-.search input::placeholder{color:var(--muted)}
-.search svg{position:absolute;left:.9rem;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--muted)}
-.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0}
-.tab{
-  font:inherit;font-family:var(--font-display);font-weight:600;font-size:1.05rem;cursor:pointer;color:var(--fg);
-  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.65rem 1.3rem;
-}
-.tab:hover{border-color:var(--green)}
-.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
-.chip{
-  font:inherit;font-size:.85rem;color:var(--fg);background:transparent;cursor:pointer;
-  border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;
-}
-.chip:hover{border-color:var(--green)}
-.chip[aria-pressed="true"]{background:var(--surface-2);border-color:var(--green);font-weight:600}
+/* blocos de texto e cartões */
+.sec{margin-top:2.75rem}
+.sec h2{font-family:var(--font-display);font-size:1.4rem;letter-spacing:-.01em;margin:0 0 .9rem}
+.sec h2 small{font-family:var(--font-body);font-weight:400;color:var(--muted);font-size:.88rem;margin-left:.6rem}
+.sec p{max-width:68ch;margin:0 0 .9rem}
+.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;min-width:0}
+.fact b{display:block;font-family:var(--font-display);font-size:2rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.fact span{display:block;color:var(--muted);font-size:.88rem;margin-top:.35rem}
+.virtue{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;min-width:0}
+.virtue h3{font-family:var(--font-display);font-size:1.02rem;margin:0 0 .3rem;color:var(--purple)}
+.virtue p{margin:0;font-size:.92rem;color:var(--muted)}
+.cities{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.city{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+.city h3{font-family:var(--font-display);font-size:1.12rem;margin:0}
+.city ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem;font-size:.92rem}
+.city .none{color:var(--muted)}
+.city.off{border-style:dashed}
+.badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;margin-left:.4rem;color:var(--muted);vertical-align:middle}
 
-/* seções */
-.block-title{
-  font-family:var(--font-display);font-size:1.35rem;letter-spacing:-.01em;margin:0;
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .75rem;
-}
-.block-title small{font-family:var(--font-body);font-weight:400;color:var(--muted);font-size:.88rem}
-.group{margin-top:2.25rem}
-.group h3{
-  font-family:var(--font-display);font-size:1.1rem;letter-spacing:.01em;margin:0 0 1rem;
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .75rem;
-}
-.group h3 small{font-family:var(--font-body);font-weight:400;color:var(--muted);font-size:.85rem}
+/* contatos */
 .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.grid.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.25rem}
-.regional{margin-top:2.75rem}
-.gestao-block{margin-top:3.25rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-.gestao-block:first-child{border-top:0;padding-top:0;margin-top:0}
-
+.grid.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.25rem;max-width:820px}
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;
   display:flex;flex-direction:column;gap:.9rem;min-width:0;
@@ -161,8 +186,6 @@ a{color:inherit}
 }
 .btn:hover{border-color:var(--green)}
 .btn.primary{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:600}
-
-/* destaque das lideranças */
 .feat{padding:0;overflow:hidden;gap:0}
 .feat .photo{aspect-ratio:4/4.6;background:var(--surface-2);display:grid;place-items:center;font-family:var(--font-display);font-size:3rem;color:var(--purple);overflow:hidden}
 .feat .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
@@ -170,78 +193,224 @@ a{color:inherit}
 .feat-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.9rem}
 .feat .name{font-size:1.4rem}
 
-.nota,.empty{padding:1.25rem;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
-.empty{margin-top:2.75rem}
-footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
-footer strong{color:var(--fg);font-family:var(--font-display);font-weight:600}
-@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--green)}}
+/* filtros da página Organizações */
+.search{position:relative;max-width:520px;margin-top:1.5rem}
+.search input{
+  width:100%;font:inherit;color:var(--fg);background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem .8rem 2.7rem;
+}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:.9rem;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--muted)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem}
+.tab{
+  font:inherit;font-family:var(--font-display);font-weight:600;font-size:1rem;cursor:pointer;color:var(--fg);
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.6rem 1.2rem;
+}
+.tab:hover{border-color:var(--green)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{
+  font:inherit;font-size:.9rem;color:var(--fg);background:transparent;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;
+}
+.chip:hover{border-color:var(--green)}
+.chip[aria-pressed="true"]{background:var(--surface-2);border-color:var(--green);font-weight:600}
+.group{margin-top:2.25rem}
+.group h3{
+  font-family:var(--font-display);font-size:1.12rem;margin:0 0 1rem;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .75rem;
+}
+.group h3 small{font-family:var(--font-body);font-weight:400;color:var(--muted);font-size:.85rem}
+.block-title{font-family:var(--font-display);font-size:1.3rem;margin:2.75rem 0 0;padding-top:1.25rem;border-top:1px solid var(--line)}
+.nota,.empty{padding:1.25rem;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;margin-top:2rem}
+
+/* rodapé */
+.foot{background:var(--nav-bg);color:var(--nav-muted);border-top:1px solid var(--nav-line);font-size:.88rem}
+.foot .in{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:baseline;padding-block:1.25rem}
+.foot strong{color:var(--nav-fg);font-family:var(--font-display);font-weight:600}
+.foot span{flex:1 1 320px;min-width:0}
+@media (prefers-reduced-motion:no-preference){.card,.city{transition:border-color .15s}.card:hover,.city:hover{border-color:var(--green)}}
 </style>
 </head>
 <body>
 
-<header class="cover">
-  <div class="in">
-    <div class="cover-text">
-      <p class="eyebrow">9ª Região Administrativa</p>
-      <h1>Juntos somos <span>mais fortes</span></h1>
-      <p class="gestao-tag">Gestão 2026/2027</p>
-      <p class="lead">Contatos oficiais do Gabinete Regional e das organizações filiadas à 9ª Região.</p>
-      <a class="cta" href="#contatos">Ver contatos</a>
-    </div>
-    <div class="cover-crest">
-      <img src="brasao.png" alt="Brasão da 9ª Região Administrativa, GCESP e SCDB" width="515" height="484">
-    </div>
+<header class="nav">
+  <div class="in nav-in">
+    <a class="brand" href="#home" aria-label="Início">
+      <img src="brasao.png" alt="" width="40" height="38">
+      <span>9ª Região<small>Gabinete Regional</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#home" data-p="home">Home</a>
+      <a href="#ordem" data-p="ordem">Ordem</a>
+      <a href="#regiao" data-p="regiao">Região</a>
+      <a href="#liderancas" data-p="liderancas">Lideranças</a>
+      <a href="#assessores" data-p="assessores">Assessores</a>
+      <a href="#organizacoes" data-p="organizacoes">Organizações</a>
+    </nav>
   </div>
 </header>
 
-<div class="in" id="contatos">
-  <div class="top">
-    <h2 class="t">Contatos</h2>
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="busca" type="search" placeholder="Buscar por nome, cargo ou capítulo" aria-label="Buscar contatos" autocomplete="off">
-    </div>
-  </div>
+<main id="app">
 
-  <main id="directory">
-    <div id="regional" class="regional"></div>
-
-    <section class="gestao-wrap" style="margin-top:3.25rem">
-      <h2 class="block-title">Organizações <small>Capítulos, priorado, castelo e clube</small></h2>
-      <div class="tabs" id="tabs" role="tablist" aria-label="Gestão" style="margin-top:1rem">
-        <button class="tab" type="button" role="tab" data-g="2026.2" id="tab-2026">Gestão 2026.2</button>
-        <button class="tab" type="button" role="tab" data-g="2027.1" id="tab-2027">Gestão 2027.1</button>
+  <!-- HOME -->
+  <section class="page" data-page="home">
+    <div class="cover">
+      <div class="in">
+        <div class="cover-text">
+          <p class="eyebrow">9ª Região Administrativa</p>
+          <h1>Juntos somos <span>mais fortes</span></h1>
+          <p class="gestao-tag">Gestão 2026/2027</p>
+          <p class="lead">Contatos oficiais do Gabinete Regional e das organizações filiadas à 9ª Região.</p>
+          <div class="cta-row">
+            <a class="cta" href="#liderancas">Ver contatos</a>
+            <a class="cta ghost" href="#regiao">Conhecer a região</a>
+          </div>
+        </div>
+        <div class="cover-crest">
+          <img src="brasao.png" alt="Brasão da 9ª Região Administrativa, GCESP e SCDB" width="515" height="484">
+        </div>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div>
+    </div>
+  </section>
+
+  <!-- ORDEM -->
+  <section class="page" data-page="ordem" hidden>
+    <div class="in page-body">
+      <div class="ph">
+        <p class="kicker">Ordem DeMolay</p>
+        <h1>Formando jovens para a vida</h1>
+        <p class="lead">Uma organização de jovens que ensina valores, liderança e serviço à comunidade, com o apoio da Maçonaria.</p>
+      </div>
+
+      <div class="sec">
+        <div class="cols">
+          <div class="fact"><b>1919</b><span>Fundada em Kansas City, nos Estados Unidos, por Frank S. Land</span></div>
+          <div class="fact"><b>12 a 21</b><span>Idade dos jovens que podem fazer parte</span></div>
+          <div class="fact"><b>7</b><span>Virtudes que orientam a conduta de cada membro</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>O que é a Ordem DeMolay</h2>
+        <p>A Ordem DeMolay é uma organização de caráter filosófico, iniciático e filantrópico, voltada a jovens e apoiada pela Maçonaria. Ela não é uma loja maçônica: é um espaço próprio dos jovens, onde eles aprendem a conduzir reuniões, tomar decisões em grupo e assumir responsabilidades.</p>
+        <p>O nome homenageia Jacques de Molay, último Grão-Mestre da Ordem dos Templários, lembrado pela fidelidade aos seus princípios e à sua palavra.</p>
+      </div>
+
+      <div class="sec">
+        <h2>Para que ela existe</h2>
+        <p>A finalidade da Ordem é preparar o jovem para a vida em sociedade. Por meio da convivência, dos rituais e das atividades, cada DeMolay desenvolve caráter, liderança e respeito ao próximo. A Ordem defende a liberdade religiosa, civil e intelectual e estimula o serviço à comunidade, com ações filantrópicas e cívicas.</p>
+      </div>
+
+      <div class="sec">
+        <h2>As sete virtudes <small>Os princípios de todo DeMolay</small></h2>
+        <div class="cols">
+          <div class="virtue"><h3>Amor Filial</h3><p>Respeito e dedicação à família, em especial aos pais.</p></div>
+          <div class="virtue"><h3>Reverência pelas Coisas Sagradas</h3><p>Respeito a Deus e à fé de cada pessoa.</p></div>
+          <div class="virtue"><h3>Cortesia</h3><p>Educação e respeito no trato com todos.</p></div>
+          <div class="virtue"><h3>Companheirismo</h3><p>Amizade e apoio entre os irmãos.</p></div>
+          <div class="virtue"><h3>Fidelidade</h3><p>Lealdade aos princípios, aos amigos e à palavra dada.</p></div>
+          <div class="virtue"><h3>Pureza</h3><p>Retidão nos pensamentos, nas palavras e nas atitudes.</p></div>
+          <div class="virtue"><h3>Patriotismo</h3><p>Amor e serviço à pátria.</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>Como a Ordem se organiza</h2>
+        <p>A unidade básica da Ordem é o Capítulo, conduzido pelos próprios jovens, com um Mestre Conselheiro à frente. Cada capítulo conta com o apoio de adultos no Conselho Consultivo.</p>
+        <p>Além dos capítulos, a Ordem tem outras organizações ligadas a ela, como o Priorado, o Castelo e o Clube de Mães, cada uma com sua própria liderança. Na página Organizações você encontra os contatos de todas elas na 9ª Região.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGIÃO -->
+  <section class="page" data-page="regiao" hidden>
+    <div class="in page-body">
+      <div class="ph">
+        <p class="kicker">9ª Região Administrativa</p>
+        <h1>Alto Tietê</h1>
+        <p class="lead">A 9ª Região reúne as organizações DeMolay do Alto Tietê, na Grande São Paulo. Faz parte do Grande Conselho Estadual de São Paulo (GCESP) e do Supremo Conselho DeMolay Brasil (SCDB).</p>
+      </div>
+
+      <div class="sec">
+        <div class="cols">
+          <div class="fact"><b>10</b><span>Cidades que formam a região</span></div>
+          <div class="fact"><b>3</b><span>Capítulos ativos: Mogi das Cruzes, Suzano e Arujá</span></div>
+          <div class="fact"><b>2026/2027</b><span>Gestão atual do Gabinete Regional</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>O Gabinete Regional</h2>
+        <p>O Gabinete Regional é a equipe que conduz a região na gestão 2026/2027. Ele é formado pelo Oficial Executivo, pelo Mestre Conselheiro Regional e pelos Assessores. O Gabinete acompanha e apoia os capítulos e as demais organizações, integra as atividades da região e faz a ligação com o Gabinete Estadual.</p>
+        <p><a href="#liderancas" style="color:var(--green);font-weight:600">Conheça as lideranças</a></p>
+      </div>
+
+      <div class="sec">
+        <h2>Cidades da região <small>E as organizações presentes em cada uma</small></h2>
+        <div class="cities" id="cidades"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIDERANÇAS -->
+  <section class="page" data-page="liderancas" hidden>
+    <div class="in page-body">
+      <div class="ph">
+        <p class="kicker">Gabinete Regional 2026/2027</p>
+        <h1>Lideranças</h1>
+        <p class="lead">O Oficial Executivo e o Mestre Conselheiro Regional conduzem a região. Fale com eles pelo WhatsApp.</p>
+      </div>
+      <div class="sec" id="l-liderancas"></div>
+    </div>
+  </section>
+
+  <!-- ASSESSORES -->
+  <section class="page" data-page="assessores" hidden>
+    <div class="in page-body">
+      <div class="ph">
+        <p class="kicker">Gabinete Regional 2026/2027</p>
+        <h1>Assessores</h1>
+        <p class="lead">Os Assessores apoiam o Gabinete Regional no acompanhamento das organizações da região.</p>
+      </div>
+      <div class="sec" id="l-assessores"></div>
+    </div>
+  </section>
+
+  <!-- ORGANIZAÇÕES -->
+  <section class="page" data-page="organizacoes" hidden>
+    <div class="in page-body">
+      <div class="ph">
+        <p class="kicker">9ª Região Administrativa</p>
+        <h1>Organizações</h1>
+        <p class="lead">Escolha a organização e a gestão para ver os contatos dos responsáveis.</p>
+      </div>
+
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar por nome, cargo ou organização" aria-label="Buscar contatos" autocomplete="off">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Organização"></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Gestão">
+        <button class="tab" type="button" role="tab" data-g="2026.2">Gestão 2026.2</button>
+        <button class="tab" type="button" role="tab" data-g="2027.1">Gestão 2027.1</button>
+      </div>
+
       <div id="secoes"></div>
-    </section>
+      <div class="empty" id="vazio" hidden>Nenhum contato encontrado. Tente outro nome ou limpe a busca.</div>
+    </div>
+  </section>
+</main>
 
-    <div class="empty" id="vazio" hidden>Nenhum contato encontrado. Tente outro nome ou limpe a busca.</div>
-  </main>
-
-  <footer>
+<footer class="foot">
+  <div class="in">
     <strong>Juntos somos mais fortes.</strong>
     <span>2026/2027 - Gabinete Regional da 9ª Região Administrativa de São Paulo - Filiada ao Grande Conselho Estadual de São Paulo e ao Supremo Conselho DeMolay Brasil</span>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
-/* ============================================================
-   ÁREAS DO SITE (ordem de exibição)
-   regional: true = bloco fixo do Gabinete Regional (não muda por gestão)
-   ============================================================ */
-const SECOES = [
-  { id:"liderancas",  regional:true, big:true, titulo:"Lideranças", sub:"Oficial Executivo e Mestre Conselheiro Regional" },
-  { id:"assessores",  regional:true, titulo:"Assessores", sub:"Assessoria do Gabinete Regional" },
-  { id:"mestres",      titulo:"Mestres Conselheiros",                 sub:"Capítulos da região",                         rotulo:"Mestres Conselheiros" },
-  { id:"conselheiros", titulo:"Conselheiros",                         sub:"1º e 2º Conselheiro de cada capítulo",        rotulo:"Conselheiros" },
-  { id:"presidentes",  titulo:"Presidentes de Conselhos Consultivos", sub:"Capítulos e Priorado",                        rotulo:"Conselhos Consultivos" },
-  { id:"consultores",  titulo:"Consultores",                          sub:"Castelos, capítulos e priorado",              rotulo:"Consultores" },
-  { id:"preceptores",  titulo:"Preceptores de Castelo",               sub:"",                                            rotulo:"Preceptores" },
-  { id:"comendadoria", titulo:"Comendadoria",                         sub:"Ilustre Comendador Cavaleiro, Comendador Escudeiro e Comendador Pajem", rotulo:"Comendadoria" },
-  { id:"clube",        titulo:"Diretoria do Clube de Mães",           sub:"Presidente, vice-presidente, secretaria e tesouraria", rotulo:"Clube de Mães" }
-];
-
 /* ============================================================
    ORGANIZAÇÕES (nome que aparece no card)
    ============================================================ */
@@ -255,10 +424,26 @@ const O = {
 };
 
 /* ============================================================
+   CIDADES DA REGIÃO (página Região)
+   itens: organizações da cidade | inativo: true = capítulo inativo
+   ============================================================ */
+const CIDADES = [
+  { nome:"Mogi das Cruzes", itens:["Capítulo Guardiões de Mogi das Cruzes nº 525","Castelo Guardiões de Mogi das Cruzes nº 216","Clube de Mães Guardiões nº 313"] },
+  { nome:"Suzano",          itens:["Capítulo Aliança de Suzano nº 608","Castelo Aliança de Suzano nº 189"] },
+  { nome:"Arujá",           itens:["Capítulo Cavaleiros de Arujá nº 1274"] },
+  { nome:"Itaquaquecetuba", inativo:true, itens:["Capítulo nº 88"], nota:"O Capítulo de Suzano (nº 608) é o mais próximo." },
+  { nome:"Poá",             itens:[] },
+  { nome:"Ferraz de Vasconcelos", itens:[] },
+  { nome:"Guararema",       itens:[] },
+  { nome:"Biritiba Mirim",  itens:[] },
+  { nome:"Salesópolis",     itens:[] },
+  { nome:"Santa Isabel",    itens:[] }
+];
+
+/* ============================================================
    CONTATOS
    Para atualizar o site, edite só esta lista.
-   secao: um dos ids acima | g: gestões em que o contato aparece
-   ("2026.2", "2027.1" ou as duas; o bloco regional não usa g)
+   secao: tipo de cargo | g: gestões em que aparece ("2026.2", "2027.1" ou as duas)
    org: uma das organizações acima | foto: caminho da imagem
    telefone: só números com DDD, ex. "11999998888" (vazio = a informar)
    vago: texto quando o cargo está sem ocupante
@@ -291,54 +476,80 @@ const CONTATOS = [
   { g:AB,   secao:"conselheiros", cargo:"2º Conselheiro", nome:"Luiz Eduardo Martins Moura",                   org:O.c1274, telefone:"11981558270" },
 
   /* Presidentes de Conselhos Consultivos */
-  { g:[A],  secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"André Aparecido de Mello Xavier", org:O.c525,  telefone:"11974087923" },
-  { g:[B],  secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Mauricio Alexandre Miranda de Souza",                org:O.c525,  telefone:"11934754664" },
-  { g:AB,   secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Edson Cardoso Ribeiro Junior",    org:O.c608,  telefone:"11979529888" },
-  { g:AB,   secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Helder Pereira de Souza",         org:O.c1274, telefone:"11972346401" },
-  { g:AB,   secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Nicolas Lavitschka Dutra",        org:O.p258,  telefone:"11940859725" },
+  { g:[A],  secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"André Aparecido de Mello Xavier",      org:O.c525,  telefone:"11974087923" },
+  { g:[B],  secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Mauricio Alexandre Miranda de Souza",  org:O.c525,  telefone:"11934754664" },
+  { g:AB,   secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Edson Cardoso Ribeiro Junior",         org:O.c608,  telefone:"11979529888" },
+  { g:AB,   secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Helder Pereira de Souza",              org:O.c1274, telefone:"11972346401" },
+  { g:AB,   secao:"presidentes", cargo:"Presidente do Conselho Consultivo", nome:"Nicolas Lavitschka Dutra",             org:O.p258,  telefone:"11940859725" },
 
   /* Consultores */
-  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Mauricio Alexandre Miranda de Souza",                 org:O.k216,  telefone:"11934754664" },
-  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"André Aparecido de Mello Xavier",  org:O.k216,  telefone:"11974087923" },
-  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"", vago:"Sem consultor no momento", org:O.k189, telefone:"" },
-  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"",                                 org:O.k189, telefone:"" },
-  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Paulo Telles",                     org:O.c525,  telefone:"11998384323" },
-  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"Erick Abrao Zaiba",                org:O.c525,  telefone:"11947176055" },
-  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Gustavo Lessa",                    org:O.c608,  telefone:"11958912048" },
-  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"Gustavo dos Santos Manoel",        org:O.c608,  telefone:"11958257054" },
-  { g:AB,   secao:"consultores", cargo:"Consultor", nome:"Marco Vinicio de Melo Franco",     org:O.c1274, telefone:"11983384405" },
-  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Lucas Cortez",                     org:O.p258,  telefone:"11930478551" },
-  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"Matheus Torres",                   org:O.p258,  telefone:"11940106580" },
+  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Mauricio Alexandre Miranda de Souza", org:O.k216,  telefone:"11934754664" },
+  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"André Aparecido de Mello Xavier",     org:O.k216,  telefone:"11974087923" },
+  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"", vago:"Sem consultor no momento",   org:O.k189,  telefone:"" },
+  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"",                                    org:O.k189,  telefone:"" },
+  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Paulo Telles",                        org:O.c525,  telefone:"11998384323" },
+  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"Erick Abrao Zaiba",                   org:O.c525,  telefone:"11947176055" },
+  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Gustavo Lessa",                       org:O.c608,  telefone:"11958912048" },
+  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"Gustavo dos Santos Manoel",           org:O.c608,  telefone:"11958257054" },
+  { g:AB,   secao:"consultores", cargo:"Consultor", nome:"Marco Vinicio de Melo Franco",        org:O.c1274, telefone:"11983384405" },
+  { g:[A],  secao:"consultores", cargo:"Consultor", nome:"Lucas Cortez",                        org:O.p258,  telefone:"11930478551" },
+  { g:[B],  secao:"consultores", cargo:"Consultor", nome:"Matheus Torres",                      org:O.p258,  telefone:"11940106580" },
 
   /* Preceptores de Castelo */
   { g:AB,   secao:"preceptores", cargo:"Preceptor de Castelo", nome:"Luiz Henrique Oliveira Rodrigues", org:O.k216, telefone:"11934694574" },
   { g:[A],  secao:"preceptores", cargo:"Preceptor de Castelo", nome:"", vago:"Sem preceptor no momento", org:O.k189, telefone:"" },
   { g:[B],  secao:"preceptores", cargo:"Preceptor de Castelo", nome:"",                                 org:O.k189, telefone:"" },
 
-  /* Comendadoria */
+  /* Comendadoria (Priorado) */
   { g:[A],  secao:"comendadoria", cargo:"Ilustre Comendador Cavaleiro", nome:"Pedro Henrique Santos Oliveira",   telefone:"11998376477" },
   { g:[A],  secao:"comendadoria", cargo:"Comendador Escudeiro",         nome:"Leonardo Rodrigues Freitas Bispo", telefone:"11993532721" },
   { g:[A],  secao:"comendadoria", cargo:"Comendador Pajem",             nome:"Tiago Ferreira Godoi",             telefone:"11966008693" },
-  { g:[B],  secao:"comendadoria", cargo:"Ilustre Comendador Cavaleiro", nome:"Marco Antonio Mikl",                         telefone:"11992020438" },
+  { g:[B],  secao:"comendadoria", cargo:"Ilustre Comendador Cavaleiro", nome:"Marco Antonio Mikl",               telefone:"11992020438" },
   { g:[B],  secao:"comendadoria", cargo:"Comendador Escudeiro",         nome:"Gustavo Pereira da Silva",         telefone:"11930513524" },
   { g:[B],  secao:"comendadoria", cargo:"Comendador Pajem",             nome:"Luiz Henrique Oliveira Rodrigues", telefone:"11934694574" },
 
   /* Diretoria do Clube de Mães */
-  { g:[A],  secao:"clube", cargo:"Presidente",      nome:"Stefany Rodrigues Freitas Bispo",    telefone:"11976002025" },
-  { g:[B],  secao:"clube", cargo:"Presidente",      nome:"Juliana da Silva Ticeu Rosa",        telefone:"11985885092" },
-  { g:[A],  secao:"clube", cargo:"Vice-Presidente", nome:"Maria Celia de Deus",                telefone:"11997239088" },
-  { g:[B],  secao:"clube", cargo:"Vice-Presidente", nome:"Stefany Rodrigues Freitas Bispo",    telefone:"11976002025" },
-  { g:[A],  secao:"clube", cargo:"Secretária",      nome:"Juliana da Silva Ticeu Rosa",        telefone:"11985885092" },
-  { g:[B],  secao:"clube", cargo:"Secretária",      nome:"Gisele Andrea Montanaro Xavier",     telefone:"11994746396" },
-  { g:[A],  secao:"clube", cargo:"Tesoureiro",      nome:"Ivan Vinicius Ticeu da Rosa",        telefone:"11957956748" },
-  { g:[B],  secao:"clube", cargo:"Tesoureira",      nome:"Taciana Stengle da Paz",             telefone:"11959249951" }
+  { g:[A],  secao:"clube", cargo:"Presidente",      nome:"Stefany Rodrigues Freitas Bispo", telefone:"11976002025" },
+  { g:[B],  secao:"clube", cargo:"Presidente",      nome:"Juliana da Silva Ticeu Rosa",     telefone:"11985885092" },
+  { g:[A],  secao:"clube", cargo:"Vice-Presidente", nome:"Maria Celia de Deus",             telefone:"11997239088" },
+  { g:[B],  secao:"clube", cargo:"Vice-Presidente", nome:"Stefany Rodrigues Freitas Bispo", telefone:"11976002025" },
+  { g:[A],  secao:"clube", cargo:"Secretária",      nome:"Juliana da Silva Ticeu Rosa",     telefone:"11985885092" },
+  { g:[B],  secao:"clube", cargo:"Secretária",      nome:"Gisele Andrea Montanaro Xavier",  telefone:"11994746396" },
+  { g:[A],  secao:"clube", cargo:"Tesoureiro",      nome:"Ivan Vinicius Ticeu da Rosa",     telefone:"11957956748" },
+  { g:[B],  secao:"clube", cargo:"Tesoureira",      nome:"Taciana Stengle da Paz",          telefone:"11959249951" }
 ];
 
+/* ============================================================
+   FILTROS DA PÁGINA ORGANIZAÇÕES
+   ============================================================ */
+const FAM = [
+  { id:"capitulo", rotulo:"Capítulos", subs:[
+    { secao:"mestres",      titulo:"Mestres Conselheiros", sub:"Representantes dos capítulos" },
+    { secao:"conselheiros", titulo:"Conselheiros",         sub:"1º e 2º Conselheiro de cada capítulo" },
+    { secao:"presidentes",  titulo:"Conselho Consultivo",  sub:"Presidentes" },
+    { secao:"consultores",  titulo:"Conselho Consultivo",  sub:"Consultores" } ] },
+  { id:"priorado", rotulo:"Priorado", subs:[
+    { secao:"comendadoria", titulo:"Comendadoria",         sub:"Ilustre Comendador Cavaleiro, Escudeiro e Pajem" },
+    { secao:"presidentes",  titulo:"Conselho",             sub:"Presidente" },
+    { secao:"consultores",  titulo:"Conselho",             sub:"Consultor" } ] },
+  { id:"castelo", rotulo:"Castelo", subs:[
+    { secao:"preceptores",  titulo:"Preceptores",          sub:"" },
+    { secao:"consultores",  titulo:"Consultores",          sub:"" } ] },
+  { id:"clube", rotulo:"Clube de Mães", subs:[
+    { secao:"clube",        titulo:"Diretoria",            sub:"Presidente, vice-presidente, secretaria e tesouraria" } ] }
+];
+function familia(c){
+  if (c.secao === "clube") return "clube";
+  if (c.secao === "comendadoria") return "priorado";
+  if (c.secao === "preceptores") return "castelo";
+  if (c.secao === "mestres" || c.secao === "conselheiros") return "capitulo";
+  const t = c.org && c.org.tipo;
+  return t === "Priorado" ? "priorado" : t === "Castelo" ? "castelo" : "capitulo";
+}
+
 const $ = (s) => document.querySelector(s);
-const REG = SECOES.filter(s => s.regional);
-const ORG = SECOES.filter(s => !s.regional);
 let gestao = new Date() >= new Date(2027, 0, 1) ? B : A;
-let area = "todas";
+let fam = "capitulo";
 
 const esc = (t) => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iniciais = (n) => n.trim().split(/\s+/).filter(p => p.length > 2).slice(0,2).map(p => p[0].toUpperCase()).join("");
@@ -351,7 +562,7 @@ const fmtTel = (d) => {
 };
 const USER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
 
-function card(c, s){
+function card(c, big){
   const ini = iniciais(c.nome);
   const tel = c.telefone ? fmtTel(c.telefone) : "";
   const wa = tel ? "https://wa.me/55" + soNumeros(c.telefone) : "";
@@ -362,7 +573,7 @@ function card(c, s){
       ${wa ? `<a class="btn primary" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
       ${tel ? `<button class="btn" type="button" data-copy="${esc(tel)}">Copiar telefone</button>` : ""}`;
   const linhas = `${c.org ? linha(c.org.tipo, c.org.nome) : ""}${linha("Telefone", tel)}`;
-  if (s.big) return `<article class="card feat">
+  if (big) return `<article class="card feat">
     <div class="photo">${foto}</div>
     <div class="feat-body">
       <p class="role">${esc(c.cargo)}</p>
@@ -384,73 +595,95 @@ function card(c, s){
   </article>`;
 }
 
-const casa = (c, s, q) => !q || [c.nome, c.cargo, c.org ? c.org.nome + " " + c.org.tipo : "", s.titulo].join(" ").toLowerCase().includes(q);
-
-function secaoHTML(s, lista){
-  return `<section class="group">
-    <h3>${esc(s.titulo)} ${s.sub ? `<small>${esc(s.sub)}</small>` : ""}</h3>
-    <div class="grid ${s.big ? "big" : ""}">${lista.map(c => card(c, s)).join("")}</div>
-  </section>`;
+/* páginas de lideranças e assessores */
+function montarRegional(secao, destino, big){
+  const l = CONTATOS.filter(c => c.secao === secao);
+  $(destino).innerHTML = `<div class="grid ${big ? "big" : ""}">${l.map(c => card(c, big)).join("")}</div>`;
 }
+
+/* página Região */
+function montarCidades(){
+  $("#cidades").innerHTML = CIDADES.map(c => `<article class="city ${c.inativo ? "off" : ""}">
+    <h3>${esc(c.nome)}${c.inativo ? '<span class="badge">Inativo</span>' : ""}</h3>
+    ${c.itens.length ? `<ul>${c.itens.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : '<p class="none" style="margin:0">Sem capítulo no momento</p>'}
+    ${c.nota ? `<p class="none" style="margin:0;font-size:.88rem">${esc(c.nota)}</p>` : ""}
+  </article>`).join("");
+}
+
+/* página Organizações */
+const casa = (c, q) => !q || [c.nome, c.cargo, c.org ? c.org.nome + " " + c.org.tipo : ""].join(" ").toLowerCase().includes(q);
 
 function montarChips(){
-  const todas = [{ id:"todas", rotulo:"Todas as áreas" }, ...ORG];
-  $("#chips").innerHTML = todas.map(s => `<button class="chip" type="button" data-id="${s.id}" aria-pressed="${s.id===area}">${esc(s.rotulo)}</button>`).join("");
+  $("#chips").innerHTML = FAM.map(f => `<button class="chip" type="button" data-id="${f.id}" aria-pressed="${f.id === fam}">${esc(f.rotulo)}</button>`).join("");
 }
-function marcarAbas(q){
-  document.querySelectorAll(".tab").forEach(b => {
-    const on = !q && b.dataset.g === gestao;
-    b.setAttribute("aria-selected", on ? "true" : "false");
-  });
-}
-
-function render(){
-  const q = $("#busca").value.trim().toLowerCase();
-  let total = 0;
-
-  let reg = "";
-  for (const s of REG){
-    const l = CONTATOS.filter(c => c.secao === s.id && casa(c, s, q));
+function blocoFam(f, g, q){
+  let html = "", n = 0;
+  for (const s of f.subs){
+    const l = CONTATOS.filter(c => c.secao === s.secao && c.g && c.g.includes(g) && familia(c) === f.id && casa(c, q));
     if (!l.length) continue;
-    total += l.length;
-    reg += secaoHTML(s, l);
+    n += l.length;
+    html += `<section class="group"><h3>${esc(s.titulo)} ${s.sub ? `<small>${esc(s.sub)}</small>` : ""}</h3>
+      <div class="grid">${l.map(c => card(c, false)).join("")}</div></section>`;
   }
-  $("#regional").innerHTML = reg
-    ? `<h2 class="block-title">Gabinete Regional <small>Gestão 2026/2027</small></h2>${reg}` : "";
-
+  return { html, n };
+}
+function renderOrg(){
+  const q = $("#busca").value.trim().toLowerCase();
   const gestoes = q ? [A, B] : [gestao];
-  let org = "";
+  const fams = q ? FAM : FAM.filter(f => f.id === fam);
+  let html = "", total = 0;
   for (const g of gestoes){
-    let corpo = "";
-    for (const s of ORG){
-      if (area !== "todas" && area !== s.id) continue;
-      const l = CONTATOS.filter(c => c.secao === s.id && c.g && c.g.includes(g) && casa(c, s, q));
-      if (!l.length) continue;
-      total += l.length;
-      corpo += secaoHTML(s, l);
+    for (const f of fams){
+      const b = blocoFam(f, g, q);
+      if (!b.n) continue;
+      total += b.n;
+      html += (q ? `<h2 class="block-title">${esc(f.rotulo)} · Gestão ${g}</h2>` : "") + b.html;
     }
-    if (corpo) org += `<div class="gestao-block">${q ? `<h2 class="block-title">Gestão ${g}</h2>` : ""}${corpo}</div>`;
   }
-  $("#secoes").innerHTML = org;
-  $(".gestao-wrap").hidden = q && !org;
-  $("#tabs").hidden = !!q; $("#chips").hidden = !!q;
+  $("#secoes").innerHTML = html;
   $("#vazio").hidden = total > 0;
-  marcarAbas(q);
+  $("#chips").hidden = !!q;
+  $("#tabs").hidden = !!q;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.g === gestao)));
 }
 
-montarChips();
-render();
+/* navegação entre páginas (endereços #home, #ordem, #regiao, #liderancas, #assessores, #organizacoes) */
+const PAGINAS = ["home","ordem","regiao","liderancas","assessores","organizacoes"];
+function ir(){
+  const h = (location.hash || "").replace("#","");
+  const p = PAGINAS.includes(h) ? h : "home";
+  document.querySelectorAll(".page").forEach(s => { s.hidden = s.dataset.page !== p; });
+  document.querySelectorAll(".menu a").forEach(a => {
+    if (a.dataset.p === p) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  $("#menu").classList.remove("open");
+  $("#menuBtn").setAttribute("aria-expanded","false");
+  window.scrollTo(0, 0);
+}
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
 
-$("#busca").addEventListener("input", render);
+montarRegional("liderancas", "#l-liderancas", true);
+montarRegional("assessores", "#l-assessores", false);
+montarCidades();
+montarChips();
+renderOrg();
+ir();
+
+window.addEventListener("hashchange", ir);
+$("#menuBtn").addEventListener("click", () => {
+  const aberto = $("#menu").classList.toggle("open");
+  $("#menuBtn").setAttribute("aria-expanded", String(aberto));
+});
+$("#busca").addEventListener("input", renderOrg);
 $("#tabs").addEventListener("click", (e) => {
   const b = e.target.closest(".tab"); if (!b) return;
-  gestao = b.dataset.g; render();
+  gestao = b.dataset.g; renderOrg();
 });
 $("#chips").addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
-  area = b.dataset.id; montarChips(); render();
+  fam = b.dataset.id; montarChips(); renderOrg();
 });
-$("#directory").addEventListener("click", async (e) => {
+document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-copy]"); if (!b) return;
   const antes = b.textContent;
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copiado"; }
