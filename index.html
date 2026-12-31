@@ -226,6 +226,22 @@ main{flex:1;display:flex;flex-direction:column}
 .block-title{font-family:var(--font-display);font-size:1.3rem;margin:2.75rem 0 0;padding-top:1.25rem;border-top:1px solid var(--line)}
 .nota,.empty{padding:1.25rem;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;margin-top:2rem}
 
+
+/* grupos e colunas (Organizações) */
+.ml{font-family:var(--font-display);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1.25rem 0 .6rem;font-weight:600}
+.grid.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.matrix{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.matrix .ml{grid-column:1/-1;margin:.5rem 0 -.25rem}
+.matrix .mh{display:none}
+@media (min-width:900px){
+  .matrix{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  .matrix .mh{
+    display:block;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.3;
+    border-bottom:2px solid var(--green);padding-bottom:.5rem;margin-bottom:.25rem;
+  }
+  .matrix .mh span{display:block;font-family:var(--font-body);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:.15rem}
+}
+
 /* rodapé */
 .foot{background:var(--nav-bg);color:var(--nav-muted);border-top:1px solid var(--nav-line);font-size:.88rem}
 .foot .in{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:baseline;padding-block:1.25rem}
@@ -422,7 +438,9 @@ const O = {
   c1274: { tipo:"Capítulo", nome:"Cavaleiros de Arujá nº 1274" },
   p258:  { tipo:"Priorado", nome:"Sagrada Aliança nº 258" },
   k216:  { tipo:"Castelo",  nome:"Guardiões de Mogi das Cruzes nº 216" },
-  k189:  { tipo:"Castelo",  nome:"Aliança de Suzano nº 189" }
+  k189:  { tipo:"Castelo",  nome:"Aliança de Suzano nº 189" },
+  m313:  { tipo:"Clube",    nome:"Clube de Mães Guardiões de Mogi das Cruzes nº 313" },
+  mAru:  { tipo:"Clube",    nome:"Clube de Mães e Amigos Cavaleiros de Arujá" }
 };
 
 /* ============================================================
@@ -430,9 +448,9 @@ const O = {
    itens: organizações da cidade | inativo: true = capítulo inativo
    ============================================================ */
 const CIDADES = [
-  { nome:"Mogi das Cruzes", itens:["Capítulo Guardiões de Mogi das Cruzes nº 525","Castelo Guardiões de Mogi das Cruzes nº 216","Clube de Mães Guardiões nº 313"] },
+  { nome:"Mogi das Cruzes", itens:["Capítulo Guardiões de Mogi das Cruzes nº 525","Castelo Guardiões de Mogi das Cruzes nº 216","Clube de Mães Guardiões de Mogi das Cruzes nº 313"] },
   { nome:"Suzano",          itens:["Capítulo Aliança de Suzano nº 608","Castelo Aliança de Suzano nº 189"] },
-  { nome:"Arujá",           itens:["Capítulo Cavaleiros de Arujá nº 1274"] },
+  { nome:"Arujá",           itens:["Capítulo Cavaleiros de Arujá nº 1274","Clube de Mães e Amigos Cavaleiros de Arujá"] },
   { nome:"Itaquaquecetuba", inativo:true, itens:["Capítulo nº 88"], nota:"O Capítulo de Suzano (nº 608) é o mais próximo." },
   { nome:"Poá",             itens:[] },
   { nome:"Ferraz de Vasconcelos", itens:[] },
@@ -511,34 +529,50 @@ const CONTATOS = [
   { g:[B],  secao:"comendadoria", cargo:"Comendador Pajem",             nome:"Luiz Henrique Oliveira Rodrigues", telefone:"11934694574" },
 
   /* Diretoria do Clube de Mães */
-  { g:[A],  secao:"clube", cargo:"Presidente",      nome:"Stefany Rodrigues Freitas Bispo", telefone:"11976002025" },
-  { g:[B],  secao:"clube", cargo:"Presidente",      nome:"Juliana da Silva Ticeu Rosa",     telefone:"11985885092" },
-  { g:[A],  secao:"clube", cargo:"Vice-Presidente", nome:"Maria Celia de Deus",             telefone:"11997239088" },
-  { g:[B],  secao:"clube", cargo:"Vice-Presidente", nome:"Stefany Rodrigues Freitas Bispo", telefone:"11976002025" },
-  { g:[A],  secao:"clube", cargo:"Secretária",      nome:"Juliana da Silva Ticeu Rosa",     telefone:"11985885092" },
-  { g:[B],  secao:"clube", cargo:"Secretária",      nome:"Gisele Andrea Montanaro Xavier",  telefone:"11994746396" },
-  { g:[A],  secao:"clube", cargo:"Tesoureiro",      nome:"Ivan Vinicius Ticeu da Rosa",     telefone:"11957956748" },
-  { g:[B],  secao:"clube", cargo:"Tesoureira",      nome:"Taciana Stengle da Paz",          telefone:"11959249951" }
+  { g:[A],  secao:"clube", cargo:"Presidente",      nome:"Stefany Rodrigues Freitas Bispo", org:O.m313, telefone:"11976002025" },
+  { g:[B],  secao:"clube", cargo:"Presidente",      nome:"Juliana da Silva Ticeu Rosa", org:O.m313, telefone:"11985885092" },
+  { g:[A],  secao:"clube", cargo:"Vice-Presidente", nome:"Maria Celia de Deus", org:O.m313, telefone:"11997239088" },
+  { g:[B],  secao:"clube", cargo:"Vice-Presidente", nome:"Stefany Rodrigues Freitas Bispo", org:O.m313, telefone:"11976002025" },
+  { g:[A],  secao:"clube", cargo:"Secretária",      nome:"Juliana da Silva Ticeu Rosa", org:O.m313, telefone:"11985885092" },
+  { g:[B],  secao:"clube", cargo:"Secretária",      nome:"Gisele Andrea Montanaro Xavier", org:O.m313, telefone:"11994746396" },
+  { g:[A],  secao:"clube", cargo:"Tesoureiro",      nome:"Ivan Vinicius Ticeu da Rosa", org:O.m313, telefone:"11957956748" },
+  { g:[B],  secao:"clube", cargo:"Tesoureira",      nome:"Taciana Stengle da Paz", org:O.m313, telefone:"11959249951" },
+
+  /* Clube de Mães e Amigos Cavaleiros de Arujá (dados a enviar) */
+  { g:AB,   secao:"clube", cargo:"Presidente",      nome:"", org:O.mAru, telefone:"" },
+  { g:AB,   secao:"clube", cargo:"Vice-Presidente", nome:"", org:O.mAru, telefone:"" },
+  { g:AB,   secao:"clube", cargo:"Secretária",      nome:"", org:O.mAru, telefone:"" },
+  { g:AB,   secao:"clube", cargo:"Tesoureira",      nome:"", org:O.mAru, telefone:"" }
 ];
 
 /* ============================================================
    FILTROS DA PÁGINA ORGANIZAÇÕES
    ============================================================ */
+const COL_CAP = [O.c525, O.c608, O.c1274];
+const COL_CAS = [O.k216, O.k189];
 const FAM = [
-  { id:"capitulo", rotulo:"Capítulos", subs:[
-    { secao:"mestres",      titulo:"Mestres Conselheiros", sub:"Representantes dos capítulos" },
-    { secao:"conselheiros", titulo:"Conselheiros",         sub:"1º e 2º Conselheiro de cada capítulo" },
-    { secao:"presidentes",  titulo:"Conselho Consultivo",  sub:"Presidentes" },
-    { secao:"consultores",  titulo:"Conselho Consultivo",  sub:"Consultores" } ] },
-  { id:"priorado", rotulo:"Priorado", subs:[
-    { secao:"comendadoria", titulo:"Comendadoria",         sub:"Ilustre Comendador Cavaleiro, Escudeiro e Pajem" },
-    { secao:"presidentes",  titulo:"Conselho",             sub:"Presidente" },
-    { secao:"consultores",  titulo:"Conselho",             sub:"Consultor" } ] },
-  { id:"castelo", rotulo:"Castelo", subs:[
-    { secao:"preceptores",  titulo:"Preceptores",          sub:"" },
-    { secao:"consultores",  titulo:"Consultores",          sub:"" } ] },
-  { id:"clube", rotulo:"Clube de Mães", subs:[
-    { secao:"clube",        titulo:"Diretoria",            sub:"Presidente, vice-presidente, secretaria e tesouraria" } ] }
+  { id:"capitulo", rotulo:"Capítulos", colunas:COL_CAP, grupos:[
+    { titulo:"Mestres Conselheiros", sub:"Representantes dos capítulos", linhas:[
+      { secao:"mestres", cargo:"Mestre Conselheiro" } ] },
+    { titulo:"Conselheiros", sub:"1º e 2º Conselheiro de cada capítulo", linhas:[
+      { rotulo:"1º Conselheiro", secao:"conselheiros", cargo:"1º Conselheiro" },
+      { rotulo:"2º Conselheiro", secao:"conselheiros", cargo:"2º Conselheiro" } ] },
+    { titulo:"Conselho Consultivo", sub:"Presidentes e consultores de cada capítulo", linhas:[
+      { rotulo:"Presidentes", secao:"presidentes", cargo:"Presidente do Conselho Consultivo" },
+      { rotulo:"Consultores", secao:"consultores", cargo:"Consultor" } ] } ] },
+  { id:"priorado", rotulo:"Priorado", grupos:[
+    { titulo:"Comendadoria", sub:"Ilustre Comendador Cavaleiro, Escudeiro e Pajem", linhas:[
+      { secao:"comendadoria" } ] },
+    { titulo:"Conselho", sub:"Presidente e consultor", linhas:[
+      { rotulo:"Presidente", secao:"presidentes", cargo:"Presidente do Conselho Consultivo" },
+      { rotulo:"Consultor",  secao:"consultores", cargo:"Consultor" } ] } ] },
+  { id:"castelo", rotulo:"Castelo", colunas:COL_CAS, grupos:[
+    { titulo:"Preceptores", sub:"", linhas:[ { secao:"preceptores", cargo:"Preceptor de Castelo" } ] },
+    { titulo:"Consultores", sub:"", linhas:[ { secao:"consultores", cargo:"Consultor" } ] } ] },
+  { id:"clube", rotulo:"Clube de Mães", grupos:[
+    { titulo:"Diretoria", sub:"Presidente, vice-presidente, secretaria e tesouraria", quatro:true, linhas:[
+      { rotulo:"Clube de Mães Guardiões de Mogi das Cruzes", secao:"clube", org:O.m313 },
+      { rotulo:"Clube de Mães e Amigos Cavaleiros de Arujá", secao:"clube", org:O.mAru } ] } ] }
 ];
 function familia(c){
   if (c.secao === "clube") return "clube";
@@ -568,13 +602,13 @@ function card(c, big){
   const ini = iniciais(c.nome);
   const tel = c.telefone ? fmtTel(c.telefone) : "";
   const wa = tel ? "https://wa.me/55" + soNumeros(c.telefone) : "";
-  const linha = (k, v) => `<div class="line"><span class="k">${k}</span><span class="v ${v ? "" : "todo"}">${v ? esc(v) : "A informar"}</span></div>`;
+  const linha = (k, v, cls = "") => `<div class="line ${cls}"><span class="k">${k}</span><span class="v ${v ? "" : "todo"}">${v ? esc(v) : "A informar"}</span></div>`;
   const foto = c.foto ? `<img src="${esc(c.foto)}" alt="Foto de ${esc(c.nome)}">` : (ini || USER_SVG);
   const nome = c.nome ? esc(c.nome) : esc(c.vago || "Nome a informar");
   const botoes = `
       ${wa ? `<a class="btn primary" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
       ${tel ? `<button class="btn" type="button" data-copy="${esc(tel)}">Copiar telefone</button>` : ""}`;
-  const linhas = `${c.org ? linha(c.org.tipo, c.org.nome) : ""}${linha("Telefone", tel)}`;
+  const linhas = `${c.org ? linha(c.org.tipo, c.org.nome, "org") : ""}${linha("Telefone", tel)}`;
   if (big) return `<article class="card feat">
     <div class="photo">${foto}</div>
     <div class="feat-body">
@@ -618,17 +652,43 @@ const casa = (c, q) => !q || [c.nome, c.cargo, c.org ? c.org.nome + " " + c.org.
 function montarChips(){
   $("#chips").innerHTML = FAM.map(f => `<button class="chip" type="button" data-id="${f.id}" aria-pressed="${f.id === fam}">${esc(f.rotulo)}</button>`).join("");
 }
+function contatosDaLinha(f, l, g, q){
+  return CONTATOS.filter(c => c.secao === l.secao && c.g && c.g.includes(g) && familia(c) === f.id
+    && (!l.cargo || c.cargo === l.cargo) && (!l.org || c.org === l.org) && casa(c, q));
+}
 function blocoFam(f, g, q){
   let html = "", n = 0;
-  for (const s of f.subs){
-    const l = CONTATOS.filter(c => c.secao === s.secao && c.g && c.g.includes(g) && familia(c) === f.id && casa(c, q));
-    if (!l.length) continue;
-    n += l.length;
-    html += `<section class="group"><h3>${esc(s.titulo)} ${s.sub ? `<small>${esc(s.sub)}</small>` : ""}</h3>
-      <div class="grid">${l.map(c => card(c, false)).join("")}</div></section>`;
+  for (const gr of f.grupos){
+    const matriz = !q && f.colunas;
+    let corpo = "";
+    if (matriz){
+      let linhas = "";
+      for (const l of gr.linhas){
+        const todos = contatosDaLinha(f, l, g, q);
+        n += todos.length;
+        const slots = f.colunas.map(col => {
+          const c = todos.find(x => x.org === col) || { cargo:l.cargo, nome:"", org:col, telefone:"" };
+          return card(c, false);
+        }).join("");
+        linhas += (l.rotulo ? `<h4 class="ml">${esc(l.rotulo)}</h4>` : "") + slots;
+      }
+      corpo = `<div class="matrix" style="--n:${f.colunas.length}">${linhas}</div>`;
+    } else {
+      for (const l of gr.linhas){
+        const todos = contatosDaLinha(f, l, g, q);
+        if (!todos.length) continue;
+        n += todos.length;
+        corpo += (l.rotulo && !q ? `<h4 class="ml">${esc(l.rotulo)}</h4>` : "") +
+          `<div class="grid ${gr.quatro ? "four" : ""}">${todos.map(c => card(c, false)).join("")}</div>`;
+      }
+    }
+    if (!corpo || (!matriz && !n)) continue;
+    html += `<section class="group"><h3>${esc(gr.titulo)} ${gr.sub ? `<small>${esc(gr.sub)}</small>` : ""}</h3>${corpo}</section>`;
   }
   return { html, n };
 }
+/* Capítulos têm gestão semestral (2026.2, 2027.1); Priorado, Castelo e Clube de Mães têm gestão anual (2026, 2027) */
+const rotG = (f, g) => f.id === "capitulo" ? g : g.split(".")[0];
 function renderOrg(){
   const q = $("#busca").value.trim().toLowerCase();
   const gestoes = q ? [A, B] : [gestao];
@@ -639,14 +699,18 @@ function renderOrg(){
       const b = blocoFam(f, g, q);
       if (!b.n) continue;
       total += b.n;
-      html += (q ? `<h2 class="block-title">${esc(f.rotulo)} · Gestão ${g}</h2>` : "") + b.html;
+      html += (q ? `<h2 class="block-title">${esc(f.rotulo)} · Gestão ${rotG(f, g)}</h2>` : "") + b.html;
     }
   }
   $("#secoes").innerHTML = html;
   $("#vazio").hidden = total > 0;
   $("#chips").hidden = !!q;
   $("#tabs").hidden = !!q;
-  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.g === gestao)));
+  const fa = FAM.find(x => x.id === fam);
+  document.querySelectorAll(".tab").forEach(b => {
+    b.setAttribute("aria-selected", String(b.dataset.g === gestao));
+    b.textContent = "Gestão " + rotG(fa, b.dataset.g);
+  });
 }
 
 /* navegação entre páginas (endereços #home, #ordem, #regiao, #liderancas, #assessores, #organizacoes) */
